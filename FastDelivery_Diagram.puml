@@ -1,0 +1,93 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "com.fastdelivery" {
+
+    abstract class Usuario {
+        # nombre : String
+        # correo : String
+        - password : String
+        + Usuario(nombre: String, correo: String, password: String)
+        + getNombre() : String
+        + getCorreo() : String
+        + validarPassword(input: String) : boolean
+        + toString() : String
+    }
+
+    class Cliente {
+        - direccionEnvio : String
+        + Cliente(nombre: String, correo: String, password: String, direccionEnvio: String)
+        + getDireccionEnvio() : String
+        + setDireccionEnvio(direccionEnvio: String) : void
+        + toString() : String
+    }
+
+    class Repartidor {
+        - licenciaConducir : String
+        - vehiculo : Vehiculo
+        + Repartidor(nombre: String, correo: String, password: String, licenciaConducir: String)
+        + asignarVehiculo(vehiculo: Vehiculo) : void
+        + getInfoRepartidor() : String
+    }
+
+    class Vehiculo {
+        - matricula : String
+        - modelo : String
+        + Vehiculo(matricula: String, modelo: String)
+        + getDetalles() : String
+    }
+
+    class Producto {
+        - nombre : String
+        - precio : double
+        + Producto(nombre: String, precio: double)
+        + getNombre() : String
+        + getPrecio() : double
+        + toString() : String
+    }
+
+    class DetallePedido {
+        - cantidad : int
+        - producto : Producto
+        + DetallePedido(producto: Producto, cantidad: int)
+        + calcularSubtotal() : double
+        + toString() : String
+    }
+
+    enum EstadoPedido {
+        PENDIENTE
+        PREPARANDO
+        EN_CAMINO
+        ENTREGADO
+    }
+
+    class Pedido {
+        - {static} contadorPedidos : int
+        - id : int
+        - cliente : Cliente
+        - repartidor : Repartidor
+        - detalles : List<DetallePedido>
+        - estado : EstadoPedido
+        + Pedido(cliente: Cliente)
+        + agregarProducto(producto: Producto, cantidad: int) : void
+        + asignarRepartidor(repartidor: Repartidor) : void
+        + calcularTotal() : double
+        + mostrarResumen() : void
+    }
+
+    ' Relaciones
+    Usuario <|-- Cliente : Herencia
+    Usuario <|-- Repartidor : Herencia
+    
+    Repartidor o-- Vehiculo : Agregación
+    
+    Pedido *-- DetallePedido : Composición
+    Pedido --> Cliente : Asociación
+    Pedido --> Repartidor : Asociación
+    Pedido ..> EstadoPedido : Dependencia
+    
+    DetallePedido --> Producto : Asociación
+
+}
+@enduml
