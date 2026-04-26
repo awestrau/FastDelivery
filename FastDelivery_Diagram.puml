@@ -2,15 +2,18 @@
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 
-package "com.fastdelivery" {
-
+package "com.fastdelivery.bl.entities" {
     abstract class Usuario {
+        # id : int
         # nombre : String
         # correo : String
         - password : String
         + Usuario(nombre: String, correo: String, password: String)
+        + getId() : int
+        + setId(id: int) : void
         + getNombre() : String
         + getCorreo() : String
+        + getPassword() : String
         + validarPassword(input: String) : boolean
         + toString() : String
     }
@@ -27,30 +30,41 @@ package "com.fastdelivery" {
         - licenciaConducir : String
         - vehiculo : Vehiculo
         + Repartidor(nombre: String, correo: String, password: String, licenciaConducir: String)
+        + getLicenciaConducir() : String
+        + setLicenciaConducir(licenciaConducir: String) : void
+        + getVehiculo() : Vehiculo
         + asignarVehiculo(vehiculo: Vehiculo) : void
         + getInfoRepartidor() : String
     }
 
     class Vehiculo {
+        - id : int
         - matricula : String
         - modelo : String
         + Vehiculo(matricula: String, modelo: String)
+        + getId() : int
+        + setId(id: int) : void
         + getDetalles() : String
     }
 
     class Producto {
+        - id : int
         - nombre : String
         - precio : double
         + Producto(nombre: String, precio: double)
+        + getId() : int
+        + setId(id: int) : void
         + getNombre() : String
         + getPrecio() : double
         + toString() : String
     }
 
     class DetallePedido {
-        - cantidad : int
         - producto : Producto
+        - cantidad : int
         + DetallePedido(producto: Producto, cantidad: int)
+        + getProducto() : Producto
+        + getCantidad() : int
         + calcularSubtotal() : double
         + toString() : String
     }
@@ -63,31 +77,163 @@ package "com.fastdelivery" {
     }
 
     class Pedido {
-        - {static} contadorPedidos : int
         - id : int
         - cliente : Cliente
         - repartidor : Repartidor
         - detalles : List<DetallePedido>
         - estado : EstadoPedido
         + Pedido(cliente: Cliente)
+        + getId() : int
+        + setId(id: int) : void
+        + getCliente() : Cliente
+        + getRepartidor() : Repartidor
+        + getEstado() : EstadoPedido
+        + setEstado(estado: EstadoPedido) : void
+        + getDetalles() : List<DetallePedido>
+        + setDetalles(detalles: List<DetallePedido>) : void
         + agregarProducto(producto: Producto, cantidad: int) : void
         + asignarRepartidor(repartidor: Repartidor) : void
         + calcularTotal() : double
         + mostrarResumen() : void
     }
-
-    ' Relaciones
-    Usuario <|-- Cliente : Herencia
-    Usuario <|-- Repartidor : Herencia
-    
-    Repartidor o-- Vehiculo : Agregación
-    
-    Pedido *-- DetallePedido : Composición
-    Pedido --> Cliente : Asociación
-    Pedido --> Repartidor : Asociación
-    Pedido ..> EstadoPedido : Dependencia
-    
-    DetallePedido --> Producto : Asociación
-
 }
+
+package "com.fastdelivery.bl.dao" {
+    class DAOCliente {
+        + registrar(cliente: Cliente) : void
+        + listar() : List<Cliente>
+    }
+    class DAORepartidor {
+        + registrar(repartidor: Repartidor) : void
+        + listar() : List<Repartidor>
+    }
+    class DAOProducto {
+        + registrar(producto: Producto) : void
+        + listar() : List<Producto>
+    }
+    class DAOVehiculo {
+        + registrar(vehiculo: Vehiculo) : void
+        + listar() : List<Vehiculo>
+    }
+    class DAOPedido {
+        + registrar(pedido: Pedido) : void
+    }
+}
+
+package "com.fastdelivery.bl.logic" {
+    class GestorCliente {
+        - daoCliente : DAOCliente
+        + registrarCliente(nombre: String, correo: String, password: String, direccionEnvio: String) : String
+        + listarClientes() : List<Cliente>
+    }
+    class GestorRepartidor {
+        - daoRepartidor : DAORepartidor
+        + registrarRepartidor(nombre: String, correo: String, password: String, licencia: String) : String
+        + listarRepartidores() : List<Repartidor>
+    }
+    class GestorProducto {
+        - daoProducto : DAOProducto
+        + registrarProducto(nombre: String, precio: double) : String
+        + listarProductos() : List<Producto>
+    }
+    class GestorPedido {
+        - daoPedido : DAOPedido
+        + crearPedido(cliente: Cliente, productos: Producto[], cantidades: int[]) : String
+    }
+}
+
+package "com.fastdelivery.dl" {
+    class AccesoBD {
+        - conexion : Connection
+        - statement : Statement
+        - preparedStatement : PreparedStatement
+        + AccesoBD(direccion: String, usuario: String, contrasenia: String)
+        + ejecutarStatement(statement: String) : void
+        + ejecutarStatementYObtenerId(query: String, params: Object...) : ResultSet
+        + ejecutarQuery(query: String, params: Object...) : ResultSet
+    }
+    class Conector {
+        - {static} conexionBD : AccesoBD
+        + {static} getConexion() : AccesoBD
+    }
+}
+
+package "com.fastdelivery.tl" {
+    class Controlador {
+        - gestorCliente : GestorCliente
+        - gestorProducto : GestorProducto
+        - gestorRepartidor : GestorRepartidor
+        - gestorPedido : GestorPedido
+        + registrarCliente(...) : String
+        + listarClientes() : List<Cliente>
+        + registrarProducto(...) : String
+        + listarProductos() : List<Producto>
+        + registrarRepartidor(...) : String
+        + listarRepartidores() : List<Repartidor>
+        + crearPedido(...) : String
+    }
+}
+
+package "com.fastdelivery.ui" {
+    class Menu {
+        - {static} controlador : Controlador
+        - {static} in : BufferedReader
+        + {static} mostrarMenu() : void
+        - {static} procesarOpcion(opcion: int) : void
+    }
+}
+
+package "com.fastdelivery.utils" {
+    class Utilidades {
+        + {static} getProperties() : String[]
+    }
+}
+
+class Main {
+    + {static} main(args: String[]) : void
+}
+
+' Relaciones Entidades
+Usuario <|-- Cliente : Herencia
+Usuario <|-- Repartidor : Herencia
+Repartidor o-- Vehiculo : Agregación
+Pedido *-- DetallePedido : Composición
+Pedido --> Cliente : Asociación
+Pedido --> Repartidor : Asociación
+Pedido ..> EstadoPedido : Dependencia
+DetallePedido --> Producto : Asociación
+
+' Relaciones DAO y Entidades
+DAOCliente ..> Cliente
+DAORepartidor ..> Repartidor
+DAOProducto ..> Producto
+DAOVehiculo ..> Vehiculo
+DAOPedido ..> Pedido
+
+' Relaciones DL
+Conector --> AccesoBD
+DAOCliente ..> Conector
+DAORepartidor ..> Conector
+DAOProducto ..> Conector
+DAOVehiculo ..> Conector
+DAOPedido ..> Conector
+
+' Relaciones Logic y DAO
+GestorCliente --> DAOCliente
+GestorRepartidor --> DAORepartidor
+GestorProducto --> DAOProducto
+GestorPedido --> DAOPedido
+
+' Relaciones TL y Logic
+Controlador --> GestorCliente
+Controlador --> GestorRepartidor
+Controlador --> GestorProducto
+Controlador --> GestorPedido
+
+' Relaciones UI y TL
+Menu --> Controlador
+
+' Relaciones Main y UI
+Main --> Menu
+
 @enduml

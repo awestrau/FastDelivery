@@ -1,4 +1,4 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 // HERENCIA Y AGREGACIÓN
 public class Repartidor extends Usuario {
@@ -8,6 +8,18 @@ public class Repartidor extends Usuario {
     public Repartidor(String nombre, String correo, String password, String licenciaConducir) {
         super(nombre, correo, password);
         this.licenciaConducir = licenciaConducir;
+    }
+
+    public String getLicenciaConducir() {
+        return licenciaConducir;
+    }
+
+    public void setLicenciaConducir(String licenciaConducir) {
+        this.licenciaConducir = licenciaConducir;
+    }
+
+    public Vehiculo getVehiculo() {
+        return vehiculo;
     }
 
     public void asignarVehiculo(Vehiculo vehiculo) {

@@ -1,4 +1,4 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 // COMPOSICIÓN: DetallePedido existe como parte integral de un Pedido
 public class DetallePedido {
@@ -8,6 +8,14 @@ public class DetallePedido {
     public DetallePedido(Producto producto, int cantidad) {
         this.producto = producto;
         this.cantidad = cantidad;
+    }
+
+    public Producto getProducto() {
+        return producto;
+    }
+
+    public int getCantidad() {
+        return cantidad;
     }
 
     public double calcularSubtotal() {

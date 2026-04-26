@@ -1,4 +1,4 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 // HERENCIA: Cliente es un tipo específico de Usuario
 public class Cliente extends Usuario {

@@ -1,4 +1,4 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 public enum EstadoPedido {
     PENDIENTE,

@@ -1,8 +1,9 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 // ABSTRACCIÓN: Clase base que no puede ser instanciada directamente
 public abstract class Usuario {
     // ENCAPSULAMIENTO: Atributos protegidos (accesibles por herencia) o privados
+    protected int id;
     protected String nombre;
     protected String correo;
     private String password; // Solo accesible mediante métodos seguros
@@ -17,8 +18,20 @@ public abstract class Usuario {
         return nombre;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getCorreo() {
         return correo;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     // Método para demostrar encapsulamiento de la contraseña

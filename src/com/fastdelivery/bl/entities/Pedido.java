@@ -1,11 +1,10 @@
-package com.fastdelivery;
+package com.fastdelivery.bl.entities;
 
 import java.util.ArrayList;
 import java.util.List;
 
 // ASOCIACIÓN Y COMPOSICIÓN
 public class Pedido {
-    private static int contadorPedidos = 0;
     private int id;
     private Cliente cliente; // ASOCIACIÓN: El pedido pertenece a un cliente
     private Repartidor repartidor; // ASOCIACIÓN: El pedido es gestionado por un repartidor
@@ -13,10 +12,41 @@ public class Pedido {
     private EstadoPedido estado;
 
     public Pedido(Cliente cliente) {
-        this.id = ++contadorPedidos;
         this.cliente = cliente;
         this.detalles = new ArrayList<>();
         this.estado = EstadoPedido.PENDIENTE;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public Repartidor getRepartidor() {
+        return repartidor;
+    }
+
+    public EstadoPedido getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoPedido estado) {
+        this.estado = estado;
+    }
+
+    public List<DetallePedido> getDetalles() {
+        return detalles;
+    }
+
+    public void setDetalles(List<DetallePedido> detalles) {
+        this.detalles = detalles;
     }
 
     public void agregarProducto(Producto producto, int cantidad) {
