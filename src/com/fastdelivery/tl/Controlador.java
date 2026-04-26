@@ -10,6 +10,9 @@ import com.fastdelivery.bl.logic.GestorRepartidor;
 
 import java.util.List;
 
+import com.fastdelivery.bl.entities.EstadoPedido;
+import com.fastdelivery.bl.entities.Pedido;
+
 public class Controlador {
     private GestorCliente gestorCliente = new GestorCliente();
     private GestorProducto gestorProducto = new GestorProducto();
@@ -40,7 +43,15 @@ public class Controlador {
         return gestorRepartidor.listarRepartidores();
     }
 
-    public String crearPedido(Cliente cliente, Producto[] productos, int[] cantidades) {
-        return gestorPedido.crearPedido(cliente, productos, cantidades);
+    public String crearPedido(Cliente cliente, Repartidor repartidor, Producto[] productos, int[] cantidades) {
+        return gestorPedido.crearPedido(cliente, repartidor, productos, cantidades);
+    }
+
+    public List<Pedido> listarPedidos() {
+        return gestorPedido.listarPedidos();
+    }
+
+    public String actualizarEstadoPedido(int idPedido, EstadoPedido estado) {
+        return gestorPedido.actualizarEstadoPedido(idPedido, estado);
     }
 }

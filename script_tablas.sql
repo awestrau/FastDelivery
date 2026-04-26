@@ -29,7 +29,7 @@ CREATE TABLE pedidos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
     id_repartidor INT,
-    estado ENUM('PENDIENTE', 'PREPARANDO', 'EN_CAMINO', 'ENTREGADO') NOT NULL DEFAULT 'PENDIENTE',
+    estado ENUM('PENDIENTE', 'EN_CAMINO', 'COMPLETADO') NOT NULL DEFAULT 'PENDIENTE',
     FOREIGN KEY (id_cliente) REFERENCES usuarios(id),
     FOREIGN KEY (id_repartidor) REFERENCES usuarios(id)
 );
